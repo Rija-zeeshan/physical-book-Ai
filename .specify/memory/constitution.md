@@ -1,55 +1,49 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+Version change: N/A (initial version) → 1.0.0
+List of modified principles: N/A (initial project constitution)
+Added sections: All principles and sections added for Physical AI & Humanoid Robotics project
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ reviewed - no changes needed
+  - .specify/templates/spec-template.md ✅ reviewed - no changes needed
+  - .specify/templates/tasks-template.md ✅ reviewed - no changes needed
+  - .claude/commands/*.md ✅ reviewed - no changes needed
+Follow-up TODOs: None
+-->
+
+# Physical AI & Humanoid Robotics — Embodied Intelligence Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Technical Accuracy
+All content must maintain technical accuracy across robotics, AI, ROS 2, Gazebo, Isaac Sim, VLA, and RAG systems; All robotics and AI facts must reference official documentation or authoritative sources
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clarity for Students
+Content must be clear for students with intermediate programming + AI background; Writing level: Flesch-Kincaid Grade 9–12 for clear technical education
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Reproducibility
+All instructions, code blocks, and setups must be verifiable and reproducible by students following only the book; Code standards: fully runnable, validated inside Claude Code execution environment
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Consistency
+Maintain consistency between book content and RAG chatbot knowledge base; Content must align with Claude Code + Spec-Kit Plus workflow
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Modularity
+Chapters must follow Spec-Kit's structured specification hierarchy; All modules (ROS2, Gazebo/Unity, Isaac, VLA) contain hands-on exercises + code
 
-### [PRINCIPLE_6_NAME]
+### Zero Hallucinations
+RAG chatbot must answer strictly from book content or user-selected text with zero hallucinations in responses; Chatbot must support "answer from selected text only" mode
 
+## Technical Standards and Constraints
 
-[PRINCIPLE__DESCRIPTION]
+Minimum 40% citations from robotics/AI research papers or vendor docs (OpenAI, ROS, NVIDIA, Unity, Gazebo); Minimum 25 sources (docs, research papers, standards); All YAML/JSON spec files must follow Spec-Kit Plus schema; Book format: Docusaurus + GitHub Pages deployment; Word count: 20,000–30,000 words total; RAG system must use OpenAI Agents / ChatKit SDK, FastAPI backend service, Neon Serverless Postgres, Qdrant Cloud Free Tier (vector DB); Chatbot must embed directly inside the published Docusaurus site via API integration
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+All modules (ROS2, Gazebo/Unity, Isaac, VLA) contain hands-on exercises + code; Complete book generated and deployed on GitHub Pages without errors; Spec-Kit Plus project passes all validation tasks (`sp.check`, `sp.lint`); RAG chatbot indexes full book, accurately answers user questions based only on content, supports "answer from selected text only" mode; End-of-project: working Autonomous Humanoid Capstone pipeline documented end-to-end: Voice → LLM Planning → Navigation (Nav2) → Object Identification → Manipulation; Clear instructions for running simulations using ROS 2 + Gazebo + Isaac; Entire project reproducible by a student following only the book
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Constitution supersedes all other practices; Amendments require documentation, approval, migration plan; All PRs/reviews must verify compliance; Complexity must be justified; Use .specify/memory/constitution.md for runtime development guidance; Spec-Kit Plus project passes all validation tasks (`sp.check`, `sp.lint`)
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-10 | **Last Amended**: 2025-12-10

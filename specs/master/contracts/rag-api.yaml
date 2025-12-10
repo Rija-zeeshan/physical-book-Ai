@@ -1,0 +1,171 @@
+# RAG Chatbot API Contracts
+
+## Overview
+This document defines the API contracts for the RAG (Retrieval-Augmented Generation) chatbot system that will be integrated into the Docusaurus-based educational book. The API allows the frontend to query the book content using natural language and receive AI-generated responses based solely on the book's content.
+
+## Base URL
+`/api/rag`
+
+## Authentication
+All endpoints require authentication via Bearer token for rate limiting and usage tracking.
+
+## Endpoints
+
+### 1. Query Book Content
+**POST** `/api/rag/query`
+
+Query the book content using natural language and receive an AI-generated response.
+
+#### Request
+```json
+{
+  "question": "string (the user's question about robotics concepts)",
+  "context_module": "string (optional, limit search to specific module like 'module-1-ros2')",
+  "context_chapter": "string (optional, limit search to specific chapter)",
+  "max_results": "integer (optional, default: 5, max: 10)",
+  "temperature": "float (optional, default: 0.3, controls response creativity)"
+}
+```
+
+#### Response
+```json
+{
+  "id": "string (unique response identifier)",
+  "answer": "string (the AI-generated answer based only on book content)",
+  "source_documents": [
+    {
+      "id": "string (document chunk ID)",
+      "module_id": "string (module identifier)",
+      "chapter_id": "string (chapter identifier)",
+      "content_snippet": "string (relevant snippet from the document)",
+      "similarity_score": "float (similarity score between 0-1)"
+    }
+  ],
+  "confidence": "float (confidence score between 0-1)",
+  "query_time_ms": "integer (time taken to process the query)",
+  "timestamp": "string (ISO 8601 timestamp)"
+}
+```
+
+#### Error Responses
+- `400 Bad Request`: Invalid request parameters
+- `401 Unauthorized`: Missing or invalid authentication token
+- `429 Too Many Requests`: Rate limit exceeded
+- `500 Internal Server Error`: Processing error
+
+### 2. Get Conversation History
+**GET** `/api/rag/history/{session_id}`
+
+Retrieve the conversation history for a specific session.
+
+#### Request
+```
+Path Parameters:
+- session_id: string (the conversation session ID)
+```
+
+#### Response
+```json
+{
+  "session_id": "string",
+  "queries": [
+    {
+      "id": "string",
+      "question": "string",
+      "answer": "string",
+      "timestamp": "string (ISO 8601 timestamp)"
+    }
+  ]
+}
+```
+
+#### Error Responses
+- `401 Unauthorized`: Missing or invalid authentication token
+- `404 Not Found`: Session not found
+- `500 Internal Server Error`: Database error
+
+### 3. Initialize New Session
+**POST** `/api/rag/session`
+
+Create a new conversation session.
+
+#### Request
+```json
+{
+  "module_context": "string (optional, specify module for focused conversation)"
+}
+```
+
+#### Response
+```json
+{
+  "session_id": "string (newly created session ID)",
+  "created_at": "string (ISO 8601 timestamp)"
+}
+```
+
+#### Error Responses
+- `401 Unauthorized`: Missing or invalid authentication token
+- `500 Internal Server Error`: Session creation error
+
+### 4. Health Check
+**GET** `/api/rag/health`
+
+Check the health status of the RAG system.
+
+#### Response
+```json
+{
+  "status": "string (overall system status: 'healthy', 'degraded', 'unhealthy')",
+  "components": {
+    "vector_db": "string (status of Qdrant connection)",
+    "llm_service": "string (status of OpenAI connection)",
+    "database": "string (status of Neon connection)"
+  },
+  "timestamp": "string (ISO 8601 timestamp)"
+}
+```
+
+#### Error Responses
+- `503 Service Unavailable`: One or more components are unhealthy
+
+### 5. Index Book Content
+**POST** `/api/rag/index`
+
+Index new book content into the vector database. This endpoint is typically used during content updates.
+
+#### Request
+```json
+{
+  "module_id": "string (the module ID containing the content)",
+  "chapter_id": "string (the chapter ID)",
+  "content": "string (the chapter content to be indexed)",
+  "source_path": "string (path to the original content file)"
+}
+```
+
+#### Response
+```json
+{
+  "status": "string ('success' or 'error')",
+  "indexed_chunks": "integer (number of content chunks created and indexed)",
+  "document_ids": "array of strings (IDs of the created document chunks)"
+}
+```
+
+#### Error Responses
+- `401 Unauthorized`: Missing or invalid authentication token
+- `400 Bad Request`: Invalid content or missing required fields
+- `500 Internal Server Error`: Indexing error
+
+## Rate Limiting
+- Queries: 100 requests per hour per user
+- Session creation: 10 sessions per hour per user
+- Indexing: Admin only with separate rate limits
+
+## Security Considerations
+- All responses must contain only information from the book content (no hallucinations)
+- Input validation required for all user inputs to prevent injection attacks
+- Rate limiting to prevent abuse of the AI service
+- Authentication required for all endpoints
+- Logging of all queries for monitoring and analytics
