@@ -1,0 +1,44 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .robot-arm {
+      animation: moveArm 2s infinite alternate;
+    }
+    .robot-eye {
+      animation: blink 3s infinite;
+    }
+    @keyframes moveArm {
+      0% { transform: rotate(-10deg); }
+      100% { transform: rotate(10deg); }
+    }
+    @keyframes blink {
+      0%, 45%, 55%, 100% { opacity: 1; }
+      48%, 52% { opacity: 0; }
+    }
+  </style>
+
+  <!-- Robot Body -->
+  <rect x="100" y="100" width="100" height="120" rx="10" fill="#4F46E5" stroke="#312E81" stroke-width="2"/>
+
+  <!-- Robot Head -->
+  <rect x="120" y="60" width="60" height="60" rx="30" fill="#6366F1" stroke="#312E81" stroke-width="2"/>
+
+  <!-- Robot Eyes -->
+  <circle class="robot-eye" cx="135" cy="85" r="5" fill="#EFF6FF"/>
+  <circle class="robot-eye" cx="165" cy="85" r="5" fill="#EFF6FF"/>
+
+  <!-- Robot Antenna -->
+  <line x1="150" y1="60" x2="150" y2="40" stroke="#312E81" stroke-width="2"/>
+  <circle cx="150" cy="35" r="5" fill="#F87171"/>
+
+  <!-- Robot Arms -->
+  <rect class="robot-arm" x="80" y="120" width="20" height="60" rx="5" fill="#4F46E5" stroke="#312E81" stroke-width="2" transform-origin="100px 120px"/>
+  <rect class="robot-arm" x="200" y="120" width="20" height="60" rx="5" fill="#4F46E5" stroke="#312E81" stroke-width="2" transform-origin="200px 120px"/>
+
+  <!-- Robot Legs -->
+  <rect x="120" y="220" width="20" height="40" rx="5" fill="#4F46E5" stroke="#312E81" stroke-width="2"/>
+  <rect x="160" y="220" width="20" height="40" rx="5" fill="#4F46E5" stroke="#312E81" stroke-width="2"/>
+
+  <!-- Decorative elements -->
+  <circle cx="150" cy="150" r="15" fill="#F87171"/>
+  <rect x="135" y="180" width="30" height="5" rx="2" fill="#A7F3D0"/>
+</svg>
