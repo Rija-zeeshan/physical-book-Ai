@@ -1,0 +1,74 @@
+<svg width="200" height="250" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .robot-head {
+      animation: float 3s ease-in-out infinite;
+    }
+    .robot-eye {
+      animation: blink 4s infinite;
+    }
+    .robot-arm {
+      animation: wave 2s infinite alternate;
+    }
+    .robot-antenna {
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes blink {
+      0%, 45%, 55%, 100% { opacity: 1; }
+      48%, 52% { opacity: 0.3; }
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    @keyframes glow {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+  </style>
+
+  <!-- Robot shadow -->
+  <ellipse cx="100" cy="230" rx="40" ry="8" fill="rgba(0,0,0,0.1)" opacity="0.3"/>
+
+  <!-- Robot body -->
+  <rect x="70" y="100" width="60" height="70" rx="15" fill="#60a5fa" stroke="#3b82f6" stroke-width="2"/>
+
+  <!-- Robot head -->
+  <g class="robot-head">
+    <rect x="80" y="60" width="40" height="50" rx="20" fill="#93c5fd" stroke="#3b82f6" stroke-width="2"/>
+
+    <!-- Eyes -->
+    <circle class="robot-eye" cx="90" cy="80" r="4" fill="#06b6d4"/>
+    <circle class="robot-eye" cx="110" cy="80" r="4" fill="#06b6d4"/>
+
+    <!-- Eye highlights -->
+    <circle cx="92" cy="78" r="1.5" fill="white" opacity="0.9"/>
+    <circle cx="112" cy="78" r="1.5" fill="white" opacity="0.9"/>
+
+    <!-- Cute smile -->
+    <path d="M95 90 Q100 95 105 90" stroke="#374151" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+    <!-- Antenna -->
+    <line class="robot-antenna" x1="100" y1="60" x2="100" y2="45" stroke="#06b6d4" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="100" cy="42" r="3" fill="#06b6d4"/>
+  </g>
+
+  <!-- Robot arms -->
+  <rect class="robot-arm" x="50" y="110" width="15" height="40" rx="7" fill="#60a5fa" stroke="#3b82f6" stroke-width="1.5" transform-origin="60px 110px"/>
+  <rect x="135" y="110" width="15" height="40" rx="7" fill="#60a5fa" stroke="#3b82f6" stroke-width="1.5"/>
+
+  <!-- Robot legs -->
+  <rect x="80" y="170" width="12" height="30" rx="6" fill="#3b82f6"/>
+  <rect x="108" y="170" width="12" height="30" rx="6" fill="#3b82f6"/>
+
+  <!-- Decorative elements -->
+  <circle cx="100" cy="130" r="8" fill="rgba(255,255,255,0.3)"/>
+  <rect x="85" y="145" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.4)"/>
+</svg>

@@ -1,8 +1,14 @@
 {
   // This file is not used in compilation. It is here just for a nice editor experience.
-  "extends": "@docusaurus/tsconfig",
+  "extends": "@docusaurus/tsconfig/tsconfig.json",
   "compilerOptions": {
-    "baseUrl": "."
+    "ignoreDeprecations": "6.0",
+    "jsx": "react",
+    "baseUrl": "/",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "strict": true,
+    "noImplicitAny": false
   },
   "exclude": [".docusaurus", "build"]
 }
